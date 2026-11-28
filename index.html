@@ -590,6 +590,8 @@ function decideSchedule(id){
 /* =========================================================
    הרב סגל
    ========================================================= */
+// מי רושם בתיבת הרב: בלי קוד = הרב סגל, עם קוד = השם שהוגדר (או "אני")
+function actorName(){ return isEditor ? (author() || 'אני') : 'הרב סגל'; }
 function author(){ return lsGet(LS.author, ''); }
 function askAuthor(){
   const n = prompt('השם שלך (יופיע ליד ההערות והסימונים):', author() || '');
@@ -599,7 +601,7 @@ function askAuthor(){
 }
 function rabbiAct(id, act){
   const t = task(id); if (!t) return;
-  const a = author() || askAuthor(); if (!a) return;
+  const a = actorName();
   const box = document.getElementById('rin_' + id);
   const text = box ? box.value.trim() : '';
   if ((act === 'comment' || act === 'answer') && !text){ toast('כתוב הערה קודם', true); return; }
@@ -1067,7 +1069,7 @@ function viewRabbi(){
         <button class="btn sm sec" onclick="rabbiAct('${t.id}','comment')">💬 שמור הערה</button>
       </div></div>`;
   };
-  let h = `<div class="row" style="margin-bottom:12px"><span class="muted">רושם בשם: <b>${esc(author() || '—')}</b> <span class="link" onclick="askAuthor();render()">שנה</span></span>
+  let h = `<div class="row" style="margin-bottom:12px">${isEditor ? `<span class="muted">רושם בשם: <b>${esc(actorName())}</b> <span class="link" onclick="askAuthor();render()">שנה</span></span>` : ''}
     <span class="grow"></span><button class="btn sm sec" onclick="copyRabbiWhatsApp()">📋 העתק לוואטסאפ</button></div>`;
   h += `<div class="card"><div class="card-h" style="background:var(--rabbi-soft)"><h2>🕊️ ממתין לאישור (${ap.length})</h2></div>${ap.length ? ap.map(t => card(t,'approve')).join('') : '<div class="empty">אין משימות שממתינות לאישור</div>'}</div>`;
   h += `<div class="card"><div class="card-h" style="background:#fff7ed"><h2>❓ בירור מול הרב (${ask.length})</h2></div>${ask.length ? ask.map(t => card(t,'ask')).join('') : '<div class="empty">אין בירורים פתוחים</div>'}</div>`;
