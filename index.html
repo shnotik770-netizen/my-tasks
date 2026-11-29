@@ -189,7 +189,6 @@ table.sum th{color:var(--mute);font-weight:600;font-size:13px}
       <div style="flex:1;min-width:0"><h1>המשימות שלי</h1><div id="hdrHeb" style="font-size:12px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div></div>
       <button class="hbtn" onclick="openDateModal()" title="תיעוד לתאריך אחר">📅 <span id="hdrDate"></span></button>
       <button class="hbtn" id="lockBtn" onclick="toggleLogin()"></button>
-      <button class="hbtn" onclick="openSettings()" title="הגדרות">⚙️</button>
     </div>
     <nav class="tabs" id="tabs">
       <button data-tab="pri" onclick="go('pri')">⭐ עדיפויות</button>
@@ -604,7 +603,7 @@ function rabbiAct(id, act){
   const a = actorName();
   const box = document.getElementById('rin_' + id);
   const text = box ? box.value.trim() : '';
-  if ((act === 'comment' || act === 'answer') && !text){ toast('כתוב הערה קודם', true); return; }
+  if (act === 'comment' && !text){ toast('כתוב הערה קודם', true); return; }
   const noteId = uid('n'), followupId = uid('t'), now = new Date().toISOString();
   const ops = [ up('RabbiNotes', { id:noteId, taskId:id, author:a, date:todayISO(), action:act, text }) ];
   if (act !== 'comment') ops.push(up('Tasks', { id, rabbiStatus: { approve:'approved', reject:'rejected', seen:'seen', answer:'answered' }[act], updatedAt:now }));
